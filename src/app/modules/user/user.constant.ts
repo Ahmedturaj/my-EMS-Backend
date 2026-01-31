@@ -1,5 +1,6 @@
 export const userRole = {
+  superAdmin: 'superAdmin',
   admin: 'admin',
-  user: 'user',
+  student: 'student',
   contractor: 'contractor',
 } as const;
