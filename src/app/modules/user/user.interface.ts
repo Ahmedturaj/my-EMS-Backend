@@ -1,9 +1,10 @@
 export interface IUser {
   firstName: string;
   lastName?: string;
+  userId?:string;
   email: string;
   password: string;
-  role: 'admin' | 'user' | 'contractor';
+  role: 'superAdmin' | 'guest' | 'student' | 'teacher' | 'admin';
   profileImage?: string;
   bio?: string;
   phone?: string;

@@ -11,17 +11,18 @@ const router = express.Router();
 router.post(
   '/create-user',
   validationRequest(userValidation.userSchema),
+  auth(userRole.superAdmin),
   userController.createUser,
 );
 
 router.get(
   '/profile',
-  auth(userRole.admin, userRole.contractor, userRole.student),
+  auth(userRole.admin, userRole.guest, userRole.student),
   userController.profile,
 );
 router.put(
   '/profile',
-  auth(userRole.admin, userRole.contractor, userRole.student),
+  auth(userRole.admin, userRole.guest, userRole.student),
   fileUploader.upload.single('profileImage'),
   userController.updateUserById,
 );

@@ -6,6 +6,23 @@ import { IUser } from './user.interface';
 import User from './user.model';
 
 const createUser = async (payload: IUser) => {
+  if(payload.role === 'student'){
+    payload.userId = `student-${Date.now()}`;
+    payload.password = `student-${Date.now()}`;
+  }else if(payload.role === 'teacher'){
+    payload.userId = `teacher-${Date.now()}`;
+    payload.password = `teacher-${Date.now()}`;
+  }else if(payload.role === 'admin'){
+    payload.userId = `admin-${Date.now()}`;
+    payload.password = `admin-${Date.now()}`;
+  }else if(payload.role === 'guest'){
+    payload.userId = `guest-${Date.now()}`;
+    payload.password = `guest-${Date.now()}`;
+  }else if(payload.role === 'superAdmin'){
+    payload.userId = `superAdmin-${Date.now()}`;
+    payload.password = `superAdmin-${Date.now()}`;
+  }
+
   const result = await User.create(payload);
   if (!result) {
     throw new AppError(400, 'Failed to create user');
@@ -78,10 +95,10 @@ const updateUserById = async (
   }
   if (file) {
     const uploadProfile = await fileUploader.uploadToCloudinary(file);
-    if (!uploadProfile?.secure_url) {
+    if (!uploadProfile?.url) {
       throw new AppError(400, 'Failed to upload profile image');
     }
-    payload.profileImage = uploadProfile.secure_url;
+    payload.profileImage = uploadProfile.url;
   }
   const result = await User.findByIdAndUpdate(id, payload, { new: true });
   if (!result) {

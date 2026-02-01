@@ -7,12 +7,13 @@ const userSchema = new mongoose.Schema<IUser>(
   {
     firstName: { type: String, required: true },
     lastName: { type: String },
+    userId: { type: String, unique: true },
     email: { type: String, required: true, unique: true, trim: true },
     password: { type: String, required: true },
     role: {
       type: String,
-      enum: ['admin', 'user', 'contractor'],
-      default: 'user',
+      enum: ['admin', 'guest', 'student', 'teacher', 'superAdmin'],
+      default: 'guest',
     },
     profileImage: { type: String },
     bio: { type: String },
