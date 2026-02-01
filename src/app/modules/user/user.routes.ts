@@ -16,12 +16,12 @@ router.post(
 
 router.get(
   '/profile',
-  auth(userRole.admin, userRole.contractor, userRole.user),
+  auth(userRole.admin, userRole.contractor, userRole.student),
   userController.profile,
 );
 router.put(
   '/profile',
-  auth(userRole.admin, userRole.contractor, userRole.user),
+  auth(userRole.admin, userRole.contractor, userRole.student),
   fileUploader.upload.single('profileImage'),
   userController.updateUserById,
 );
