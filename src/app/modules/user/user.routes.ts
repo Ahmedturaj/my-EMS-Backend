@@ -10,7 +10,7 @@ const router = express.Router();
 
 router.post(
   '/create-user',
-  validationRequest(userValidation.userSchema),
+  // validationRequest(userValidation.userSchema),
   auth(userRole.superAdmin),
   userController.createUser,
 );

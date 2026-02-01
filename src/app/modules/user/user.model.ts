@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema<IUser>(
     lastName: { type: String },
     userId: { type: String, unique: true },
     email: { type: String, required: true, unique: true, trim: true },
-    password: { type: String, required: true },
+    password: { type: String },
     role: {
       type: String,
       enum: ['admin', 'guest', 'student', 'teacher', 'superAdmin'],

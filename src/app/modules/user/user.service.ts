@@ -6,19 +6,21 @@ import { IUser } from './user.interface';
 import User from './user.model';
 
 const createUser = async (payload: IUser) => {
-  if(payload.role === 'student'){
-    payload.userId = `student-${Date.now()}`;
-    payload.password = `student-${Date.now()}`;
-  }else if(payload.role === 'teacher'){
+  if (payload.role === 'student') {
+    const studentId = `STU${Date.now().toString().slice(-4)}`;
+    payload.userId = studentId;
+    payload.password = studentId;
+  } else if (payload.role === 'teacher') {
     payload.userId = `teacher-${Date.now()}`;
     payload.password = `teacher-${Date.now()}`;
-  }else if(payload.role === 'admin'){
-    payload.userId = `admin-${Date.now()}`;
-    payload.password = `admin-${Date.now()}`;
-  }else if(payload.role === 'guest'){
+  } else if (payload.role === 'admin') {
+    const adminId = `ADM${Date.now().toString().slice(-4)}`;
+    payload.userId = adminId;
+    payload.password = adminId;
+  } else if (payload.role === 'guest') {
     payload.userId = `guest-${Date.now()}`;
     payload.password = `guest-${Date.now()}`;
-  }else if(payload.role === 'superAdmin'){
+  } else if (payload.role === 'superAdmin') {
     payload.userId = `superAdmin-${Date.now()}`;
     payload.password = `superAdmin-${Date.now()}`;
   }
