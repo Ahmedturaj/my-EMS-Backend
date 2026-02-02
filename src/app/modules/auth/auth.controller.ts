@@ -21,13 +21,12 @@ const registerUser = catchAsync(async (req, res) => {
 });
 
 const loginUser = catchAsync(async (req, res) => {
-  const { email, password } = req.body;
-  const result = await authService.loginUser({ email, password });
+  const { userId, password } = req.body;
+  const result = await authService.loginUser({ userId, password });
 
   res.cookie('refreshToken', result.refreshToken, {
     httpOnly: true,
     secure: config.env === 'production',
-    // sameSite: 'strict',
   });
 
   sendResponse(res, {

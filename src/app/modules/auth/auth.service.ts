@@ -22,33 +22,49 @@ const registerUser = async (payload: Partial<IUser>) => {
   return user;
 };
 
+
 const loginUser = async (payload: Partial<IUser>) => {
-  const user = await User.findOne({ email: payload.email });
-  if (!user) throw new AppError(401, 'User not found');
-  if (!payload.password) throw new AppError(400, 'Password is required');
+  const user = await User.findOne({ userId: payload.userId }).select('+password');
+
+  if (!user || !payload.password) {
+    throw new AppError(401, 'Invalid credentials');
+  }
 
   const isPasswordMatched = await bcrypt.compare(
     payload.password,
-    user.password,
+    user.password as string,
   );
-  if (!isPasswordMatched) throw new AppError(401, 'Password not matched');
-  if (!user.verified) throw new AppError(403, 'Please verify your email first');
+
+  if (!isPasswordMatched) {
+    throw new AppError(401, 'Invalid credentials');
+  }
+
+  if (!user.verified) {
+    throw new AppError(403, 'Please verify your email first');
+    // OR auto verify here if needed
+  }
 
   const accessToken = jwtHelpers.genaretToken(
-    { id: user._id, role: user.role, email: user.email },
+    { id: user._id, role: user.role, userId: user.userId },
     config.jwt.accessTokenSecret as Secret,
     config.jwt.accessTokenExpires,
   );
 
   const refreshToken = jwtHelpers.genaretToken(
-    { id: user._id, role: user.role, email: user.email },
+    { id: user._id, role: user.role, userId: user.userId },
     config.jwt.refreshTokenSecret as Secret,
     config.jwt.refreshTokenExpires,
   );
 
   const { password, ...userWithoutPassword } = user.toObject();
-  return { accessToken, refreshToken, user: userWithoutPassword };
+
+  return {
+    accessToken,
+    refreshToken,
+    user: userWithoutPassword,
+  };
 };
+
 
 const refreshToken = async (token: string) => {
   const varifiedToken = jwtHelpers.verifyToken(
